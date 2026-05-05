@@ -1,313 +1,608 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIOMIA · Immersive Dining · Marbella</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@500;700;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{
- --bg:#050506;
- --text:#eaeaea;
- --muted:#a7a7a7;
- --gold:#d7b34a;
- --shadow:rgba(0,0,0,0.55);
-}
-*{box-sizing:border-box}
-html,body{height:100%;scroll-behavior:smooth}
-body{
- margin:0;
- background: radial-gradient(1200px 600px at 15% 10%, rgba(26,195,179,0.12), transparent 55%),
-            radial-gradient(900px 500px at 80% 30%, rgba(255,179,64,0.12), transparent 50%),
-            radial-gradient(800px 500px at 25% 85%, rgba(58,165,255,0.11), transparent 45%),
-            var(--bg);
- color:var(--text);
- font-family: 'Roboto Mono', monospace;
- overflow-x:hidden;
-}
-a{color:inherit}
-::selection{background:rgba(255,255,255,.15)}
-.grain{
- pointer-events:none;
- position:fixed;
- inset:-20%;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
- opacity:.18;
- transform:translate3d(0,0,0);
- mix-blend-mode:overlay;
- animation:grainMove 9s steps(10) infinite;
-}
-@keyframes grainMove{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(-1%,2%,0)}50%{transform:translate3d(-3%,-2%,0)}75%{transform:translate3d(1%,-1%,0)}100%{transform:translate3d(0,0,0)}}
-.cursor{
- width:18px;height:18px;
- border:2px solid rgba(215,179,74,.9);
- border-radius:50%;
- position:fixed;
- pointer-events:none;
- transform:translate(-50%,-50%);
- z-index:9999;
- mix-blend-mode:screen;
- background:radial-gradient(circle, rgba(215,179,74,.55), transparent 60%);
- box-shadow:0 0 26px rgba(215,179,74,.35);
- transition:transform .15s ease, width .15s ease, height .15s ease, background .15s ease;
-}
-.cursorDot{
- width:4px;height:4px;
- background:rgba(255,255,255,.85);
- border-radius:50%;
- position:fixed;
- pointer-events:none;
- transform:translate(-50%,-50%);
- z-index:9999;
- mix-blend-mode:screen;
-}
-.cursor.big{width:48px;height:48px;background:radial-gradient(circle, rgba(24,201,191,.4), transparent 60%);box-shadow:0 0 34px rgba(24,201,191,.25)}
-header{position:fixed;top:0;left:0;right:0; z-index:70; padding:18px 24px; background:linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,.0)); backdrop-filter: blur(10px)}
-.nav{display:flex; align-items:center; gap:16px; justify-content:space-between}
-.brand{display:flex; align-items:center; gap:14px}
-.brand svg{width:44px;height:44px}
-.brandTitle{font-family:'Playfair Display', serif; letter-spacing:.08em; font-size:16px}
-.kicker{font-size:12px; color:var(--muted)}
-.navLinks{display:flex; gap:12px; align-items:center}
-.tag{font-size:12px; background:rgba(215,179,74,.12); border:1px solid rgba(215,179,74,.22); padding:6px 10px; border-radius:12px}
-.section{min-height:100vh; padding:110px 6vw 80px}
-.hero{min-height:100vh; display:grid; place-items:center; text-align:center; padding-top:120px}
-.heroTitle{font-family:'Bebas Neue', sans-serif; font-weight:800; font-size: clamp(56px, 14vw, 170px); line-height:.88; letter-spacing:0.04em; margin:0}
-.heroTag{font-size:16px; color:var(--muted); margin-top:14px; letter-spacing:.2em; text-transform:uppercase}
-.btnRow{margin-top:28px; display:flex; gap:16px; justify:center; flex-wrap:wrap}
-.btn{font-family:'Roboto Mono', monospace; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:12px; padding:14px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.05); color:var(--text); box-shadow:0 10px 40px var(--shadow); transition:transform .25s ease, border-color .25s ease, background .25s ease}
-.btn:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.55); background:rgba(24,201,191,.09)}
-.btnPrimary{border-color:rgba(215,179,74,.5); background:linear-gradient(180deg, rgba(215,179,74,.20), rgba(215,179,74,.05)); box-shadow:0 12px 60px rgba(215,179,74,.14)}
-.btnPrimary:hover{background:linear-gradient(180deg, rgba(215,179,74,.26), rgba(215,179,74,.09))}
-.content{max-width:1050px; margin:0 auto; display:grid; gap:26px; align-items:center}
-.h2{font-family:'Playfair Display', serif; font-weight:700; font-size: clamp(32px, 3.8vw, 64px); margin:0}
-.copy{color:var(--muted); line-height:1.8; font-size:14px}
-.card{background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.12); border-radius:24px; padding:26px; box-shadow:0 14px 52px var(--shadow); position:relative; overflow:hidden}
-.cardInner{position:relative}
-.smallLabel{font-size:12px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted)}
-.hr{height:1px; background:rgba(255,255,255,.14); margin:14px 0}
-.biomesWrap{overflow:hidden; margin-top:18px}
-.biomesScroller{display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px}
-.biomesScroller::-webkit-scrollbar{height:12px}
-.biomesScroller::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2); border-radius:999px}
-.biomeCard{flex:0 0 300px; scroll-snap-align:start; padding:22px; border-radius:22px; border:1px solid rgba(255,255,255,.14); box-shadow:0 16px 60px var(--shadow); background:rgba(255,255,255,.03); position:relative; overflow:hidden}
-.biomeCard::before{content:""; position:absolute; inset:-60%; background: radial-gradient(260px 200px, var(--glow) 0%, transparent 60%); opacity:.35; transform:rotate(15deg)}
-.biomeMeta{font-size:12px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-top:6px}
-.biomeText{margin-top:12px; color:var(--muted); line-height:1.7; font-size:13px}
-.pill{display:inline-block; font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18)}
-.footer{padding:70px 6vw; background:linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.75)); border-top:1px solid rgba(255,255,255,.12)}
-.footerGrid{display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between}
-.footerLinks{display:flex; flex-wrap:wrap; gap:12px; font-size:12px}
-.footerLinks a{color:var(--muted)}
-footer svg{width:52px;height:52px}
-.appear{opacity:0; transform:translateY(26px) scale(.98); transition:opacity .8s ease, transform .8s ease}
-.appear.is-in{opacity:1; transform:translateY(0) scale(1)}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important} .appear{transition:none} .cursor,.cursorDot{display:none}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BIOMIA · Immersive Dining</title>
+  <meta name="description" content="Biomia: restaurante de experiencia inmersiva en Marbella. Cena de 4 biomas con sonido envolvente, control climático, aromas e iluminación." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07080a;
+      --bg2:#0b0d10;
+      --text:#e9edf5;
+      --muted:#aab2c3;
+      --gold:#c5a35f;
+      --teal:#2dc7c4;
+      --amber:#ffb443;
+      --forest:#2f6d52;
+      --mount:#4aa0ff;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1000px 600px at 10% 0%, #141a1e 0%, rgba(20,26,30,0) 60%),
+        radial-gradient(1000px 600px at 90% 50%, #0b1015 0%, rgba(11,16,21,0) 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color:var(--text);
+      overflow-x:hidden;
+      font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --scroll:0;
+    }
+
+    /* Custom cursor */
+    body{cursor:none}
+    #cursor,#cursorDot{
+      position:fixed; left:0; top:0;
+      transform:translate(-50%,-50%);
+      pointer-events:none;
+      z-index:9999;
+      will-change: transform;
+    }
+    #cursor{
+      width:34px;height:34px;border-radius:50%;
+      border:1px solid rgba(197,163,95,.75);
+      box-shadow:0 0 18px rgba(197,163,95,.22);
+      transition: transform .15s ease-out, opacity .2s ease-out;
+    }
+    #cursorDot{
+      width:6px;height:6px;border-radius:50%;
+      background:rgba(197,163,95,.95);
+      box-shadow:0 0 14px rgba(197,163,95,.35);
+      transition: opacity .2s ease-out;
+    }
+    .cursor-lg #cursor{transform:translate(-50%,-50%) scale(1.85)}
+
+    /* Grain overlay */
+    .grain{
+      position:fixed; inset:-20%;
+      pointer-events:none;
+      z-index:1;
+      opacity:.16;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      animation: grainMove 6s steps(10) infinite alternate;
+      mix-blend-mode: overlay;
+    }
+    @keyframes grainMove{
+      0%{transform: translate3d(0,0,0) scale(1.05)}
+      100%{transform: translate3d(-30px,-20px,0) scale(1.05)}
+    }
+
+    /* Layout */
+    main{position:relative; z-index:2}
+    section{
+      position:relative;
+      padding:90px 20px;
+      min-height:60vh;
+      overflow:hidden;
+    }
+    .container{max-width:1100px;margin:0 auto}
+    h1,h2,h3{font-family: "Playfair Display", ui-serif, Georgia, serif; letter-spacing:.4px; margin:0 0 14px}
+    h1.hero-title{
+      font-size: clamp(72px, 12vw, 162px);
+      line-height:.9;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .tagline{margin:0 0 32px; font-size: 16px; letter-spacing: .12em; color: rgba(233,237,245,.78)}
+    .kicker{
+      font-family:"Roboto Mono", monospace;
+      color: rgba(233,237,245,.7);
+      font-size: 12px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .two{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .two{grid-template-columns: 1fr}
+    }
+    p{color:rgba(233,237,245,.82); line-height:1.7; margin:0 0 18px}
+    .muted{color:rgba(233,237,245,.62)}
+    .small{font-size:13px}
+
+    /* Buttons */
+    .btnRow{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 16px;
+      font-size:13px;
+      letter-spacing:.16em;
+      text-transform: uppercase;
+      border:1px solid rgba(233,237,245,.18);
+      color: rgba(233,237,245,.9);
+      background: rgba(255,255,255,.02);
+      border-radius: 999px;
+      text-decoration:none;
+      overflow:hidden;
+    }
+    .btn::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:
+        radial-gradient(200px 140px at 10% 20%, rgba(45,199,196,.42), transparent 58%),
+        radial-gradient(200px 140px at 80% 20%, rgba(255,180,67,.34), transparent 58%);
+      opacity:0; transition: opacity .25s ease-out;
+      transform: translateZ(0);
+    }
+    .btn span{position:relative}
+    .btn:hover::before{opacity:1}
+    .btn-primary{
+      border-color: rgba(197,163,95,.40);
+      background: linear-gradient(180deg, rgba(197,163,95,.18), rgba(197,163,95,.02));
+      box-shadow: 0 18px 55px rgba(197,163,95,.08);
+    }
+    .btn-primary:hover{border-color: rgba(197,163,95,.60)}
+    .btn-ghost:hover{border-color: rgba(233,237,245,.40)}
+
+    /* Hero */
+    #hero{
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      padding-top: 140px;
+      padding-bottom: 120px;
+    }
+    .heroPanels{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      color:rgba(233,237,245,.78);
+    }
+    .heroPanel{
+      border:1px solid rgba(233,237,245,.12);
+      border-radius:18px;
+      padding:14px 16px;
+      background: rgba(255,255,255,.02);
+      backdrop-filter: blur(12px);
+    }
+    .heroPanel .label{
+      font-size:11px;
+      letter-spacing:.22em;
+      text-transform: uppercase;
+      color: rgba(233,237,245,.58);
+    }
+    .heroPanel .value{
+      margin-top:10px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(233,237,245,.82);
+    }
+
+    /* Parallax backgrounds: per-section bg via inline CSS variables */
+    section[data-bg]::before{
+      content:"";
+      position:absolute;
+      inset:-40% -40%;
+      z-index:-3;
+      background-image: var(--bgImg);
+      background-size: cover;
+      background-position: center;
+      opacity: .28;
+      transform: translateY(calc(var(--scroll) * var(--parallax)));
+      filter: saturate(1.04) contrast(1.06);
+      transition: opacity .35s ease-out;
+    }
+    section[data-bg]::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      background:
+        radial-gradient(60% 60% at 20% 20%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.36), rgba(0,0,0,.08));
+      mix-blend-mode: overlay;
+      opacity:.55;
+    }
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform: translateY(26px); transition: opacity .55s ease-out, transform .55s ease-out}
+    .reveal.in{opacity:1; transform: translateY(0)}
+
+    /* Biome horizontal scroll */
+    .biomeRow{
+      display:flex;
+      gap:14px;
+      overflow:auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width:none;
+    }
+    .biomeRow::-webkit-scrollbar{display:none}
+    .biomeCard{
+      position:relative;
+      scroll-snap-align: start;
+      width: 420px;
+      min-width: 420px;
+      border-radius: 22px;
+      border:1px solid rgba(233,237,245,.14);
+      background: rgba(255,255,255,.02);
+      overflow:hidden;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      transition: transform .25s ease-out, border-color .25s ease-out;
+    }
+    .biomeCard:hover{transform: translateY(-4px); border-color: rgba(233,237,245,.22)}
+    .biomeCard::before{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      z-index:-1;
+      background:
+        radial-gradient(300px 220px at 15% 25%, rgba(197,163,95,.22), transparent 62%),
+        radial-gradient(300px 220px at 85% 30%, rgba(197,163,95,.12), transparent 62%);
+      opacity:.4;
+    }
+    .biomePoster{
+      height: 160px;
+      background-image: var(--poster);
+      background-size: cover;
+      background-position:center;
+      filter: saturate(1.05) contrast(1.07);
+      border-bottom: 1px solid rgba(233,237,245,.10);
+    }
+    .biomeCard .pad{padding: 16px 16px 18px}
+    .biomeMeta{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      margin-bottom: 10px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:9px;
+      align-items:center;
+      padding: 6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(233,237,245,.14);
+      background: rgba(255,255,255,.02);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(233,237,245,.76);
+    }
+    .dot{width:8px;height:8px;border-radius:50%; background: var(--dot, rgba(255,255,255,.7)); box-shadow:0 0 12px rgba(255,255,255,.25)}
+    .dish{
+      font-family:"Playfair Display", serif;
+      font-weight:600;
+      letter-spacing:.2px;
+      font-size: 16px;
+      color: rgba(233,237,245,.86);
+    }
+
+    /* Lounge, location */
+    .loungeGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){
+      .loungeGrid{grid-template-columns:1fr}
+    }
+    .card{
+      border-radius:22px;
+      border:1px solid rgba(233,237,245,.14);
+      background: rgba(255,255,255,.02);
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 35px rgba(0,0,0,.35);
+    }
+
+    /* SVG logo */
+    .footerWrap{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between}
+    .footerLinks{display:flex; gap:14px; color: rgba(233,237,245,.70); font-size:13px}
+    .footerLinks a{color: inherit; text-decoration:none}
+    .footerLinks a:hover{color: rgba(233,237,245,.92)}
+
+    /* Snow only for Mountain section */
+    #snow{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      opacity:0;
+      transition: opacity .35s ease-out;
+    }
+    #snow.show{opacity: .8}
+  </style>
 </head>
+
 <body>
-<div class="grain"></div>
-<div class="cursor" id="cursor"></div>
-<div class="cursorDot" id="cursorDot"></div>
-<header>
-  <div class="nav">
-    <div class="brand">
-      <svg viewBox="0 0 120 120" aria-label="Logo Biomia" role="img">
-        <defs>
-          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f0d38b"/>
-            <stop offset="1" stop-color="#d7b34a"/>
-          </linearGradient>
-        </defs>
-        <circle cx="60" cy="60" r="54" fill="none" stroke="url(#gold)" stroke-width="6"/>
-        <path d="M60 24 A36 36 0 0 1 95 42" fill="none" stroke="#18c9bf" stroke-width="10" stroke-linecap="round"/>
-        <path d="M98 52 A36 36 0 0 1 83 91" fill="none" stroke="#ffb340" stroke-width="10" stroke-linecap="round"/>
-        <path d="M70 98 A36 36 0 0 1 25 70" fill="none" stroke="#0f5b46" stroke-width="10" stroke-linecap="round"/>
-        <path d="M22 60 A36 36 0 0 1 45 27" fill="none" stroke="#3aa5ff" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="92" cy="40" r="3.5" fill="#18c9bf"/>
-        <circle cx="89" cy="88" r="3.5" fill="#ffb340"/>
-        <circle cx="27" cy="71" r="3.5" fill="#0f5b46"/>
-        <circle cx="45" cy="31" r="3.5" fill="#3aa5ff"/>
-        <ellipse cx="60" cy="60" rx="18" ry="9" fill="rgba(255,255,255,.12)" />
-        <ellipse cx="60" cy="60" rx="10" ry="5" fill="rgba(255,255,255,.08)" />
-        <circle cx="60" cy="60" r="2.5" fill="#d7b34a"/>
-      </svg>
-      <div>
-        <div class="brandTitle">BIOMIA</div>
-        <div class="kicker">Immersive Dining · Marbella</div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursorDot" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero" data-bg style="--parallax:-140px; --bgImg:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 900%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%27%27 cy=%27%27 r=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23040407%27/%3E%3Cstop offset=%271%27 stop-color=%27%23040508%27/%3E%3C/radialGradient%3E%3ClinearGradient id=%27l%27 x1=%270%27 x2=%271%27 y1=%270%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%232dc7c4%27 stop-opacity=.25/%3E%3Cstop offset=%271%27 stop-color=%27%234aa0ff%27 stop-opacity=.18/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.8%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27900%27 fill=%27url(%23g)%27/%3E%3Crect width=%271200%27 height=%27900%27 fill=%27url(%23l)%27/%3E%3Crect width=%271200%27 height=%27900%27 filter=%27url(%23n)%27 opacity=%27.07%27/%3E%3Ccircle cx=%27980%27 cy=%27140%27 r=%27120%27 fill=%27%23c5a35f%27 opacity=%27.12%27/%3E%3Ccircle cx=%27320%27 cy=%27360%27 r=%27280%27 fill=%27%232dc7c4%27 opacity=%27.08%27/%3E%3Ccircle cx=%27520%27 cy=%27680%27 r=%27360%27 fill=%27%234aa0ff%27 opacity=%27.07%27/%3E%3C/svg%3E');">
+      <div class="container">
+        <div class="two">
+          <div class="reveal">
+            <div class="kicker">Immersive Dining · Marbella</div>
+            <h1 class="hero-title">BIOMIA</h1>
+            <p class="tagline">Cena inmersiva de 4 biomas: Tropical Beach · Desert · Forest · Mountain. Cada sala es privada y sincronizada.</p>
+            <div class="btnRow">
+              <a class="btn btn-primary" href="#hero"><span>Reservar</span></a>
+              <a class="btn btn-ghost" href="#concept"><span>Ver el concepto</span></a>
+            </div>
+          </div>
+
+          <div class="heroPanels reveal">
+            <div class="heroPanel">
+              <div class="label">Qué esperar</div>
+              <div class="value">Ritual gastronómico por biomas: sonido envolvente, temperatura controlada, aromas, y luz diseñada para cada etapa del menú.</div>
+            </div>
+            <div class="heroPanel">
+              <div class="label">Mood</div>
+              <div class="value">Oscuro, elegante, acentos de neón sutiles, y scroll cinematográfico con textura “grain”.</div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="navLinks">
-      <span class="tag">Luxury • 4 biomes • Sensorial</span>
-    </div>
-  </div>
-</header>
-<section class="section hero" id="top">
-  <div class="appear">
-    <h1 class="heroTitle">BIOMIA</h1>
-    <div class="heroTag">Immersive Dining · Marbella</div>
-    <div class="btnRow">
-      <a class="btn btnPrimary" href="#footer">Reservar</a>
-      <a class="btn" href="#concepto">Ver el concepto</a>
-    </div>
-    <div style="margin-top:20px;">
-      <span class="pill">Scroll down</span>
-    </div>
-  </div>
-</section>
-<section class="section" id="concepto">
-  <div class="content">
-    <div class="card appear">
-      <div class="cardInner">
-        <div class="smallLabel">El concepto</div>
-        <h2 class="h2">Cenar dentro de un bioma</h2>
-        <div class="hr"></div>
-        <p class="copy">
-          Biomia es una experiencia gastronómica inmersiva diseñada para que tu mesa se convierta en un universo.
-          Cuatro biomas —y cuatro actos— coreografiados en salas privadas sincronizadas: sonido envolvente, control de
-          temperatura, difusión de aromas e iluminación inteligente que evoluciona con cada plato. El lujo aquí no es estridencia: es precisión sensorial.
-        </p>
+    </section>
+
+    <!-- CONCEPTO -->
+    <section id="concept" data-bg style="--parallax:-90px; --bgImg:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 900%27%3E%3Cdefs%3E%3ClinearGradient id=%27d%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23070b0f%27/%3E%3Cstop offset=%271%27 stop-color=%27%2305080c%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.7%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27900%27 fill=%27url(%23d)%27/%3E%3Cpath d=%27M0 520c120 90 260 90 380 0s260-90 380 0 260 90 380 0 260-90 380 0v380H0Z%27 fill=%27%232dc7c4%27 opacity=%27.18%27/%3E%3Cpath d=%27M0 630c160 110 260 110 420 0s260-110 420 0 260 110 420 0 260-110 420 0v270H0Z%27 fill=%27%23c5a35f%27 opacity=%27.10%27/%3E%3Crect width=%271200%27 height=%27900%27 filter=%27url(%23n)%27 opacity=%27.09%27/%3E%3C/svg%3E');">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">Concepto</div>
+          <h2>Una cena inmersiva, bioma por bioma</h2>
+          <p>Biomia es un restaurante de experiencia inmersiva en Marbella: un recorrido por 4 biomas en salas privadas y sincronizadas. Cada bioma está diseñado para que lo sientas, no solo lo pruebes.</p>
+          <p class="muted small">Tecnología a medida: sonido envolvente, control de temperatura por bioma, difusión de aromas y programación de iluminación para que cada plato tenga su propio estado de ánimo.</p>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-<section class="section" id="biomas">
-  <div class="content">
-    <div class="card appear">
-      <div class="cardInner">
-        <div class="smallLabel">Los 4 biomas</div>
-        <h2 class="h2">Tarjetas deslizables</h2>
-        <div class="hr"></div>
-        <p class="copy">Desliza para descubrir el mood de cada acto.</p>
-        <div class="biomesWrap">
-          <div class="biomesScroller" id="biomeScroller">
-            <article class="biomeCard" style="--glow:rgba(24,201,191,.75)">
-              <h3 style="font-family:'Playfair Display', serif; font-size:22px; margin:0">Tropical Beach</h3>
-              <div class="biomeMeta">Primer plato · color: teal</div>
-              <div class="biomeText">Salinidad suave, brisa cálida y luz turquesa. Ritmo lento: un arranque que despierta.</div>
-              <div class="hr"></div>
-              <span class="pill">Teal</span>
+    </section>
+
+    <!-- BIOMES -->
+    <section id="biomes" data-bg style="--parallax:-120px; --bgImg:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 900%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23060a0f%27/%3E%3Cstop offset=%271%27 stop-color=%27%23100a0a%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.72%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27900%27 fill=%27url(%23g)%27/%3E%3Crect width=%271200%27 height=%27900%27 filter=%27url(%23n)%27 opacity=%27.08%27/%3E%3C/svg%3E');">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">Los 4 biomas</div>
+          <h2>Tarjetas deslizables, cada una con su mood</h2>
+          <p class="muted small">Desliza horizontalmente para recorrer los biomas. Cada tarjeta tiene un fondo visual distinto y un acento de color suave.</p>
+
+          <div class="biomeRow">
+            <!-- Tropical -->
+            <article class="biomeCard reveal" style="--dot:var(--teal); --poster:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 400%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23060b10%27/%3E%3Cstop offset=%271%27 stop-color=%27%232dc7c4%27 stop-opacity=%27.20%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27400%27 fill=%27url(%23bg)%27/%3E%3Cpath d=%27M0 270c120-90 240-90 360 0s240 90 360 0 240-90 360 0 240 90 120 180H0Z%27 fill=%27%232dc7c4%27 opacity=%27.33%27/%3E%3Crect width=%271200%27 height=%27400%27 filter=%27url(%23n)%27 opacity=%27.08%27/%3E%3C/svg%3E');">
+              <div class="biomePoster"></div>
+              <div class="pad">
+                <div class="biomeMeta">
+                  <span class="pill"><span class="dot"></span> Tropical Beach</span>
+                  <span class="pill">1º plato</span>
+                </div>
+                <div class="dish">Teal · brisa cálida, luz turquesa, y textura oceánica.</div>
+              </div>
             </article>
-            <article class="biomeCard" style="--glow:rgba(255,179,64,.85)">
-              <h3 style="font-family:'Playfair Display', serif; font-size:22px; margin:0">Desert</h3>
-              <div class="biomeMeta">Sopa · color: ámbar</div>
-              <div class="biomeText">Calidez, especias y espacio. Sección contemplativa: claridad absoluta sobre el paladar.</div>
-              <div class="hr"></div>
-              <span class="pill">Ámbar</span>
+
+            <!-- Desert -->
+            <article class="biomeCard reveal" style="--dot:var(--amber); --poster:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 400%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23060909%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ffb443%27 stop-opacity=%27.22%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.8%27 numOctaves=%274%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27400%27 fill=%27url(%23bg)%27/%3E%3Cpath d=%27M0 250c180-140 360-140 540 0s360 140 540 0 180-140 120-200H0Z%27 fill=%27%23ffb443%27 opacity=%27.36%27/%3E%3Crect width=%271200%27 height=%27400%27 filter=%27url(%23n)%27 opacity=%27.09%27/%3E%3C/svg%3E');">
+              <div class="biomePoster"></div>
+              <div class="pad">
+                <div class="biomeMeta">
+                  <span class="pill"><span class="dot"></span> Desert</span>
+                  <span class="pill">Sopa</span>
+                </div>
+                <div class="dish">Ámbar · dunas suaves, calor controlado, y notas de especias.</div>
+              </div>
             </article>
-            <article class="biomeCard" style="--glow:rgba(15,91,70,.85)">
-              <h3 style="font-family:'Playfair Display', serif; font-size:22px; margin:0">Forest</h3>
-              <div class="biomeMeta">Plato principal · color: verde oscuro</div>
-              <div class="biomeText">Profundidad, resonancia y sombra. El bosque se oye: madera, tierra, resina y una densidad elegante.</div>
-              <div class="hr"></div>
-              <span class="pill">Verde oscuro</span>
+
+            <!-- Forest -->
+            <article class="biomeCard reveal" style="--dot:var(--forest); --poster:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 400%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23070b0a%27/%3E%3Cstop offset=%271%27 stop-color=%27%232f6d52%27 stop-opacity=%27.28%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27400%27 fill=%27url(%23bg)%27/%3E%3Cpath d=%27M0 310c120-140 220-140 340 0s220 140 340 0 220-140 340 0 220 140 140 90H0Z%27 fill=%27%232f6d52%27 opacity=%27.40%27/%3E%3Crect width=%271200%27 height=%27400%27 filter=%27url(%23n)%27 opacity=%27.08%27/%3E%3C/svg%3E');">
+              <div class="biomePoster"></div>
+              <div class="pad">
+                <div class="biomeMeta">
+                  <span class="pill"><span class="dot"></span> Forest</span>
+                  <span class="pill">Plato principal</span>
+                </div>
+                <div class="dish">Verde oscuro · entorno profundo, maderas y humedad medida.</div>
+              </div>
             </article>
-            <article class="biomeCard" style="--glow:rgba(58,165,255,.8)">
-              <h3 style="font-family:'Playfair Display', serif; font-size:22px; margin:0">Mountain</h3>
-              <div class="biomeMeta">Postre · color: azul frío</div>
-              <div class="biomeText">Claridad, aire limpio y un final cristalino. Dulce con borde: precisión y silencio.</div>
-              <div class="hr"></div>
-              <span class="pill">Azul frío</span>
+
+            <!-- Mountain -->
+            <article id="mountain" class="biomeCard reveal" style="--dot:var(--mount); --poster:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 400%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23140f0b%27/%3E%3Cstop offset=%271%27 stop-color=%27%234aa0ff%27 stop-opacity=%27.25%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.75%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27400%27 fill=%27url(%23bg)%27/%3E%3Cpath d=%27M0 290c120-180 240-180 360 0 120 180 240 180 360 0 120-180 240-180 360 0 120 180 240 180 120 110H0Z%27 fill=%27%234aa0ff%27 opacity=%27.36%27/%3E%3Crect width=%271200%27 height=%27400%27 filter=%27url(%23n)%27 opacity=%27.08%27/%3E%3C/svg%3E');">
+              <div class="biomePoster"></div>
+              <div class="pad">
+                <div class="biomeMeta">
+                  <span class="pill"><span class="dot"></span> Mountain</span>
+                  <span class="pill">Postre</span>
+                </div>
+                <div class="dish">Azul frío · “bosque nevando”, aliento helado y dulzor nítido.</div>
+              </div>
             </article>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-<section class="section" id="lounge" style="background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00)),radial-gradient(1400px 760px at 80% 10%, rgba(255,179,64,.10), transparent 55%),radial-gradient(1100px 640px at 15% 55%, rgba(15,91,70,.08), transparent 55%), var(--bg)">
-  <div class="content">
-    <div class="card appear">
-      <div class="cardInner">
-        <div class="smallLabel">Pre-experience lounge</div>
-        <h2 class="h2">Speakeasy silencioso</h2>
-        <div class="hr"></div>
-        <p class="copy">Antes de entrar al ciclo de biomas, Biomia se abre como un speakeasy: una sala previa para calibrar cuerpo y mente. Cocktails de bienvenida, luz baja, y un tránsito perfecto entre el exterior y lo inmersivo.</p>
+    </section>
+
+    <!-- Lounge -->
+    <section id="lounge" data-bg style="--parallax:-85px; --bgImg:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 900%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%2304070c%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c5a35f%27 stop-opacity=%27.18%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.7%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27900%27 fill=%27url(%23g)%27/%3E%3Crect width=%271200%27 height=%27900%27 filter=%27url(%23n)%27 opacity=%27.08%27/%3E%3Cpath d=%27M0 620c200-100 360-100 560 0s360 100 520 0 240-100 120-200H0Z%27 fill=%27%232dc7c4%27 opacity=%27.14%27/%3E%3C/svg%3E');">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">Pre-experience lounge</div>
+          <h2>Speakeasy antes de entrar al ritual</h2>
+          <div class="loungeGrid">
+            <div class="card">
+              <h3>Acceso</h3>
+              <p>Una sala de bienvenida tipo speakeasy. El tono cambia gradualmente para preparar al paladar y al oído. Es el “prefacio” de los 4 biomas.</p>
+            </div>
+            <div class="card">
+              <h3>Detalles</h3>
+              <p>Notas de neón sutiles, filtro “grain” y una estética de lujo: oscuro, minimalista, y con textura.</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-<section class="section" id="ubicacion" style="background: radial-gradient(1100px 640px at 65% 20%, rgba(58,165,255,.1), transparent 55%), var(--bg)">
-  <div class="content">
-    <div class="card appear">
-      <div class="cardInner">
-        <div class="smallLabel">Ubicación</div>
-        <h2 class="h2">Nueva Andalucía · Marbella</h2>
-        <div class="hr"></div>
-        <p class="copy">Zona: Nueva Andalucía. Marbella. España.<br>Para reservas: el botón “Reservar” te lleva al pie de página, donde podrás dejar un enlace o contacto cuando lo tengas.</p>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="location" data-bg style="--parallax:-70px; --bgImg:url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 900%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%2304080b%27/%3E%3Cstop offset=%271%27 stop-color=%27%234aa0ff%27 stop-opacity=%27.16%27/%3E%3C/linearGradient%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.82%27 numOctaves=%273%27/%3E%3C/filter%3E%3C/defs%3E%3Crect width=%271200%27 height=%27900%27 fill=%27url(%23g)%27/%3E%3Crect width=%271200%27 height=%27900%27 filter=%27url(%23n)%27 opacity=%27.07%27/%3E%3C/svg%3E');">
+      <div class="container">
+        <div class="reveal">
+          <div class="kicker">Ubicación</div>
+          <h2>Marbella · Nueva Andalucía</h2>
+          <p>Una ubicación diseñada para escapar de lo ordinario. Biomia es un lugar para reservar, llegar, y bajar al “bioma” correcto.</p>
+        </div>
+
+        <div class="footerWrap">
+          <div class="footerLogo reveal">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="70" cy="70" r="60" stroke="rgba(197,163,95,1)" stroke-width="8"/>
+              <path d="M70 18 A52 52 0 0 1 121 69" stroke="rgba(45,199,196,0.9)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M120 71 A52 52 0 0 1 70 122" stroke="rgba(255,180,67,0.92)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M70 122 A52 52 0 0 1 19 71" stroke="rgba(47,109,82,0.92)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M19 69 A52 52 0 0 1 70 18" stroke="rgba(74,160,255,0.92)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="116" cy="58" r="4" fill="rgba(45,199,196,1)"/>
+              <circle cx="108" cy="112" r="4" fill="rgba(255,180,67,1)"/>
+              <circle cx="32" cy="112" r="4" fill="rgba(47,109,82,1)"/>
+              <circle cx="24" cy="57" r="4" fill="rgba(74,160,255,1)"/>
+              <ellipse cx="70" cy="70" rx="22" ry="14" fill="rgba(233,237,245,0.10)" stroke="rgba(197,163,95,0.85)" stroke-width="3"/>
+              <ellipse cx="70" cy="70" rx="14" ry="8" fill="rgba(233,237,245,0.07)" stroke="rgba(197,163,95,0.55)" stroke-width="2"/>
+              <circle cx="70" cy="70" r="3" fill="rgba(197,163,95,1)"/>
+            </svg>
+          </div>
+
+          <div class="footerLinks reveal">
+            <a href="#hero">Inicio</a>
+            <a href="#concept">Concepto</a>
+            <a href="#biomes">Biomas</a>
+            <a href="#lounge">Lounge</a>
+            <a href="#location">Ubicación</a>
+          </div>
+        </div>
+
+        <div style="height:40px"></div>
+        <div class="muted small reveal">© 2026 Biomia · Immersive Dining</div>
       </div>
-    </div>
-  </div>
-</section>
-<footer class="footer" id="footer">
-  <div class="footerGrid">
-    <div class="brand">
-      <svg viewBox="0 0 120 120" aria-label="Logo Biomia" role="img">
-        <circle cx="60" cy="60" r="54" fill="none" stroke="#d7b34a" stroke-width="6"/>
-        <path d="M60 24 A36 36 0 0 1 95 42" fill="none" stroke="#18c9bf" stroke-width="10" stroke-linecap="round"/>
-        <path d="M98 52 A36 36 0 0 1 83 91" fill="none" stroke="#ffb340" stroke-width="10" stroke-linecap="round"/>
-        <path d="M70 98 A36 36 0 0 1 25 70" fill="none" stroke="#0f5b46" stroke-width="10" stroke-linecap="round"/>
-        <path d="M22 60 A36 36 0 0 1 45 27" fill="none" stroke="#3aa5ff" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="60" cy="60" r="2.5" fill="#d7b34a"/>
-      </svg>
-      <div>
-        <div class="brandTitle">BIOMIA</div>
-        <div class="kicker">Immersive Dining · Marbella</div>
-      </div>
-    </div>
-    <div class="footerLinks">
-      <a href="#concepto">Concepto</a>
-      <a href="#biomas">Biomas</a>
-      <a href="#lounge">Lounge</a>
-      <a href="#ubicacion">Ubicación</a>
-      <a href="#top">↑ Volver arriba</a>
-    </div>
-  </div>
-  <div style="margin-top:18px; color:rgba(255,255,255,.35); font-size:12px;">GitHub Pages ready · css/js inline · sin dependencias externas salvo Google Fonts.</div>
-</footer>
-<script>
-(function(){
-  const c=document.getElementById('cursor');
-  const d=document.getElementById('cursorDot');
-  if (!c || !d) return;
-  window.addEventListener('pointermove', (e)=>{
-    c.style.left=e.clientX+'px';
-    c.style.top=e.clientY+'px';
-    d.style.left=e.clientX+'px';
-    d.style.top=e.clientY+'px';
-  });
-  document.querySelectorAll('a, button, .biomeCard').forEach(t=>{
-    t.addEventListener('pointerenter',()=>c.classList.add('big'));
-    t.addEventListener('pointerleave',()=>c.classList.remove('big'));
-  });
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
+    </section>
+
+  </main>
+
+  <script>
+    // Cursor
+    (function(){
+      const c = document.getElementById('cursor');
+      const d = document.getElementById('cursorDot');
+      let x = window.innerWidth/2, y = window.innerHeight/2;
+
+      const move = e => { x = e.clientX; y = e.clientY; };
+      const raf = () => {
+        c.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+        d.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+        requestAnimationFrame(raf);
+      };
+      window.addEventListener('mousemove', move, {passive:true});
+      requestAnimationFrame(raf);
+
+      const enlargeTargets = ['a','button'];
+      window.addEventListener('mouseover', (e)=>{
+        const t = e.target;
+        if (t && enlargeTargets.includes(t.tagName.toLowerCase())) document.body.classList.add('cursor-lg');
+      });
+      window.addEventListener('mouseout', (e)=>{
+        const t = e.target;
+        if (t && enlargeTargets.includes(t.tagName.toLowerCase())) document.body.classList.remove('cursor-lg');
+      });
+    })();
+
+    // Scroll cinematic reveal
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if (e.isIntersecting) e.target.classList.add('in');
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    })();
+
+    // Parallax: updates CSS variable --scroll (0..1)
+    (function(){
+      const update = () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const t = window.scrollY / max;
+        document.documentElement.style.setProperty('--scroll', t.toFixed(4));
+      };
+      update();
+      window.addEventListener('scroll', update, {passive:true});
+      window.addEventListener('resize', update);
+    })();
+
+    // Snow: only when Mountain section is visible
+    (function(){
+      const snowCanvas = document.getElementById('snow');
+      const ctx = snowCanvas.getContext('2d');
+      let w = 0, h = 0;
+      let flakes = [];
+      let show = false;
+
+      function resize() {
+        w = snowCanvas.width = window.innerWidth;
+        h = snowCanvas.height = window.innerHeight;
       }
-    });
-  },{threshold:0.15});
-  document.querySelectorAll('.appear').forEach(el=>io.observe(el));
-  const scroller=document.getElementById('biomeScroller');
-  if(scroller){
-    let isDown=false,startX,scrollLeft;
-    scroller.addEventListener('pointerdown',(e)=>{
-      isDown=true;
-      scroller.setPointerCapture(e.pointerId);
-      startX=e.clientX;
-      scrollLeft=scroller.scrollLeft;
-    });
-    window.addEventListener('pointerup',()=>isDown=false);
-    window.addEventListener('pointercancel',()=>isDown=false);
-    window.addEventListener('pointermove',(e)=>{
-      if(!isDown)return;
-      scroller.scrollLeft=scrollLeft-(e.clientX-startX)*1.2;
-    });
-  }
-})();
-</script>
+      resize();
+
+      function makeFlakes(count){
+        flakes = Array.from({length: count}, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random()*2.2 + 0.5,
+          dx: (Math.random() - 0.5) * 0.55,
+          dy: Math.random()*2.2 + 0.6
+        }));
+      }
+      makeFlakes(170);
+
+      const mountain = document.getElementById('mountain');
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if (e.target === mountain){
+            show = e.isIntersecting;
+            snowCanvas.classList.toggle('show', show);
+          }
+        });
+      }, {threshold:[0,.12,.3,.6,1]});
+      obs.observe(mountain);
+
+      function tick(){
+        ctx.clearRect(0,0,w,h);
+        if (show){
+          ctx.fillStyle = 'rgba(255,255,255,.92)';
+          flakes.forEach(f=>{
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+            ctx.fill();
+            f.x += f.dx;
+            f.y += f.dy;
+            if (f.y > h + 4) f.y = -4, f.x = Math.random()*w;
+            if (f.x < -4) f.x = w+4;
+            if (f.x > w+4) f.x = -4;
+          });
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      window.addEventListener('resize', ()=>{
+        resize();
+        makeFlakes(170);
+      });
+    })();
+  </script>
 </body>
 </html>
